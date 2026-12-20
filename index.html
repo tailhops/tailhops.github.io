@@ -3,6 +3,9 @@
 <meta name="author" content="Arda Uzunoğlu">
 <meta name="author" content="Daniel Khashabi">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M6%2022%2016%2010l10%2012%22%20fill%3D%22none%22%20stroke%3D%22%23002d72%22%20stroke-width%3D%222%22/%3E%3Cg%20fill%3D%22%23002d72%22%3E%3Ccircle%20cx%3D%226%22%20cy%3D%2222%22%20r%3D%224%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2210%22%20r%3D%224%22/%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2222%22%20r%3D%224%22/%3E%3C/g%3E%3C/svg%3E%0A"><link rel="stylesheet" href="frameworks/bulma/bulma.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;family=Source+Serif+Pro:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap">
 <link rel="stylesheet" href="frameworks/article.css">
 <link rel="stylesheet" href="frameworks/modern.css?v=2f894cfb28">
 <link rel="stylesheet" href="frameworks/model-text.css?v=576b0d9fa2"></head> <body>
@@ -10,10 +13,15 @@
   <a href="#explore">Data Explorer</a>
   <a href="#findings">Findings</a>
   <a href="#failures">Model Failure Examples</a>
-  <a href="#cite">Cite</a>
-  <a class="button is-link" href="https://huggingface.co/datasets/jhu-clsp/tailhop" target="_blank" rel="noopener noreferrer">Get the dataset on HF🤗</a>
+  <a class="button is-link" href="https://huggingface.co/datasets/jhu-clsp/tailhop" target="_blank" rel="noopener noreferrer">Dataset on 🤗</a>
 </nav>
 <main class="case container"> <article class="case-article">  <header class="case-head hero"><div class="hero-body has-text-centered">
+<h1 class="case-title title">Can <em>more reasoning</em> <br>close the <em>knowledge gap?</em></h1>
+<p class="case-authors">
+  <span class="author">Matthew Brownrigg</span>
+  <span class="author">Arda Uzunoğlu</span>
+  <span class="author">Daniel Khashabi</span>
+</p>
 <!-- Horizontal university artwork from https://apply.jhu.edu/ -->
 <a class="university" href="https://www.jhu.edu/" target="_blank" rel="noopener noreferrer" aria-label="Johns Hopkins University">
 <svg class="header-logo-large" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260.704 49.406">
@@ -70,31 +78,24 @@
     <path d="M254.834 27.746a8.612 8.612 0 0 1-4.3-1.019 12.8 12.8 0 0 1-.745-3.858c.14-.2.554-.249.663-.083.413 1.4 1.544 4.107 4.742 4.107a3.132 3.132 0 0 0 3.445-3.17 4.144 4.144 0 0 0-2.261-3.86l-2.617-1.71a5.876 5.876 0 0 1-2.978-4.74c0-2.619 2.04-4.74 5.624-4.74a10.73 10.73 0 0 1 2.563.357 3.611 3.611 0 0 0 .962.167 12 12 0 0 1 .5 3.362c-.111.167-.55.248-.689.084-.358-1.324-1.1-3.116-3.747-3.116-2.7 0-3.281 1.792-3.281 3.062 0 1.6 1.324 2.754 2.342 3.389l2.206 1.377c1.736 1.075 3.445 2.674 3.445 5.292 0 3.032-2.288 5.1-5.87 5.1"/>
 </svg>
 </a>
-<h1 class="case-title title">Can <em>more reasoning</em> <br>close the <em>knowledge gap?</em></h1>
 <time class="case-date" datetime="2026-12-17">December 17, 2026</time>
 </div></header>
-<section class="case-section box" aria-labelledby="overview-heading">
-  <h2 class="title is-2" id="overview-heading">Overview</h2>
-  <div class="case-prose">
-    <p>Large language models are trained on vast amounts of data, yet what they <em>know</em> about the world is remarkably uneven. Their knowledge becomes increasingly sparse toward the <strong><a href="#entity-popularity">long tail</a></strong>, where people, places, and events may appear only a handful of times in the training data. This project asks whether spending more inference-time reasoning can make up for that, and whether a multi-hop question about a rare entity fails because the model is missing a fact or because it cannot <em>compose</em> the facts it has.</p>
-    <p>To tease those two possibilities apart, we vary rarity and depth independently. <strong><a href="#dataset"><span class="tailhop-wordmark">Tail<span>Hop</span></span></a></strong> contains <strong>6.8M</strong> questions spanning <strong>2 to 12 hops</strong>. We measure each question’s popularity by using the English Wikipedia pageviews for the entities in its chain. This lets us compare how much extra reasoning helps on rare and familiar topics while holding the number of hops fixed.</p>
-    <p>Surprisingly, more reasoning helps most on popular questions, <strong>widening the knowledge gap</strong>. On rare questions, additional reasoning often produces incorrect answers or lengthy reasoning traces that never reach a conclusion. Giving models access to external knowledge through web search, however, can substantially improve their performance in the tail.</p>
-  </div>
-</section>
 </article>
 <div class="th">
+<section class="chapter" id="overview" aria-labelledby="overview-heading">
+  <h2 class="title is-2" id="overview-heading">Overview</h2>
+  <p class="th-text">Large language models are trained on vast amounts of data, yet what they <em>know</em> about the world is uneven. Their knowledge becomes increasingly sparse toward the <strong><a href="#entity-popularity">long tail</a></strong>, where people, places, and events may appear only a handful of times in the training data. We ask whether spending more reasoning can make up for the poor performance over such long tail, and whether a multi-hop question about a rare entity fails because the model is missing a fact or because it cannot <em>compose</em> the facts it has.</p>
+  <p class="th-text">We study these questions with <strong><a href="#dataset"><span class="tailhop-wordmark">Tail<span>Hop</span></span></a></strong>, <strong>6.8M</strong> questions of <strong>2 to 12 hops</strong>, ranked by the Wikipedia pageviews of their entities. We find that, surprisingly, more reasoning helps most on popular questions and <strong>widens the knowledge gap</strong>. On rare questions, additional reasoning often produces incorrect answers or lengthy reasoning traces that never reach a conclusion.</p>
+</section>
 <section class="chapter" id="entity-popularity" aria-labelledby="entity-title">
   <h2 class="title is-2" id="entity-title">The long tail of knowledge</h2>
-  <p class="th-text">Much of the world follows <strong>heavy-tailed distributions</strong>. Wealth, scientific citations, and even the attention we give to people and ideas are distributed remarkably unevenly.</p>
-  <p class="th-text">In <a href="https://www.penguinrandomhouse.com/books/176226/the-black-swan-second-edition-by-nassim-nicholas-taleb/" target="_blank" rel="noopener noreferrer"><em>The Black Swan</em></a>, Nassim Nicholas Taleb illustrates this with a simple thought experiment. Imagine two authors who have sold a million books between them. How many copies did each sell?</p>
-  <p class="th-text">Half a million each? Taleb suggests that a split of 993k to 7k is far more likely.</p>
-  <p class="th-text">Wikipedia offers a window into this phenomenon. Between January 2022 and October 2026, the English Wikipedia page for filmmaker Jordan Peele received 11M views. That of another filmmaker, León Artola, received just 1.4k.</p>
-  <p class="th-text">Rank Wikipedia articles by their pageviews, and a familiar pattern emerges. A small number of articles attract enormous attention, followed by a <strong>long tail</strong> of increasingly obscure subjects.</p>
+  <p class="th-text">Much of the world follows <strong>heavy-tailed distributions</strong>. Wealth, scientific citations, and even the attention we give to people and ideas are distributed remarkably unevenly. In <a href="https://www.penguinrandomhouse.com/books/176226/the-black-swan-second-edition-by-nassim-nicholas-taleb/" target="_blank" rel="noopener noreferrer"><em>The Black Swan</em></a>, Nassim Nicholas Taleb illustrates this with a simple thought experiment. Imagine two authors who have sold a million books between them. How many copies did each sell? Half a million each? Taleb suggests that a split of 993k to 7k is far more likely.</p>
+  <p class="th-text">Wikipedia offers a window into this phenomenon. Between January 2022 and October 2026, the English Wikipedia page for filmmaker Jordan Peele received 11M views. That of another filmmaker, León Artola, received just 1.4k. Rank Wikipedia articles by their pageviews, and a familiar pattern emerges. A small number of articles attract enormous attention, followed by a <strong>long tail</strong> of increasingly obscure subjects.</p>
   <figure class="entity-chart box" aria-label="English Wikipedia pageviews for 28.7k entities in the TailHop evaluation set, ranked from most to least popular, with selected directors highlighted. The vertical axis uses a fourth-root scale.">
-    <!-- Rank each Wikidata ID once across data/q2.json through q12.json.
-         Simplify the curve in plot coordinates, retaining the highlighted ranks. -->
+    <!-- Bars come from frameworks/entity-bars.json; rebuild it with
+         node frameworks/build-entity-bars.mjs. -->
     <strong class="entity-y">English Wikipedia pageviews</strong>
-    <div class="entity-plot">
+    <div class="entity-plot" tabindex="0" aria-label="Entity pageview bars. Use the arrow keys to step through entities and Enter to open one.">
       <div class="entity-grid" aria-hidden="true">
         <span style="top:0.000%">200M</span>
         <span style="top:52.713%">10M</span>
@@ -105,14 +106,14 @@
       </div>
       <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
         <defs>
-          <linearGradient id="entity-fill" x2="0" y2="1">
+          <linearGradient id="entity-fill" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000">
             <stop stop-color="#68ace5" stop-opacity=".64"/>
             <stop offset="1" stop-color="#68ace5" stop-opacity=".16"/>
           </linearGradient>
         </defs>
-        <path d="M0,1000 L0.00,1.03 0.31,262.83 0.98,334.35 3.34,396.58 8.15,446.06 13.73,481.07 20.80,512.77 31.74,554.14 41.56,581.07 47.34,593.87 48.56,598.33 55.01,612.95 57.20,619.77 60.79,626.75 62.78,632.72 69.26,643.08 79.36,662.68 89.15,679.21 95.94,687.89 100.05,694.86 102.14,696.89 105.42,702.04 118.93,718.92 126.39,726.34 130.92,732.29 143.81,745.12 153.84,753.99 163.04,760.60 172.10,769.12 190.94,781.54 218.18,797.82 228.22,803.13 246.05,811.12 264.66,819.55 310.75,836.94 355.51,850.20 435.95,872.04 483.99,882.59 542.38,893.81 646.96,910.14 662.32,912.39 765.41,925.49 863.54,938.83 908.73,945.06 925.31,948.24 942.34,952.41 953.07,956.52 961.37,960.60 980.25,967.50 997.14,972.11 999.72,976.03 1000.00,985.05 V1000 Z" fill="url(#entity-fill)"/>
-        <polyline points="0.00,1.03 0.31,262.83 0.98,334.35 3.34,396.58 8.15,446.06 13.73,481.07 20.80,512.77 31.74,554.14 41.56,581.07 47.34,593.87 48.56,598.33 55.01,612.95 57.20,619.77 60.79,626.75 62.78,632.72 69.26,643.08 79.36,662.68 89.15,679.21 95.94,687.89 100.05,694.86 102.14,696.89 105.42,702.04 118.93,718.92 126.39,726.34 130.92,732.29 143.81,745.12 153.84,753.99 163.04,760.60 172.10,769.12 190.94,781.54 218.18,797.82 228.22,803.13 246.05,811.12 264.66,819.55 310.75,836.94 355.51,850.20 435.95,872.04 483.99,882.59 542.38,893.81 646.96,910.14 662.32,912.39 765.41,925.49 863.54,938.83 908.73,945.06 925.31,948.24 942.34,952.41 953.07,956.52 961.37,960.60 980.25,967.50 997.14,972.11 999.72,976.03 1000.00,985.05" stroke="#135ca5" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+        <g class="entity-bars"></g>
       </svg>
+      <div class="entity-tip" role="status" hidden></div>
       <ol class="entity-labels directors" aria-label="Selected directors">
         <li style="--rank:2.0798%;--point:51.2772%">
           <a class="entity-name" href="https://en.wikipedia.org/wiki/Jordan_Peele" target="_blank" rel="noopener noreferrer" aria-label="Jordan Peele, 11M views on Wikipedia (opens in a new tab)"><img class="peele" src="example-images/peele.jpg" alt="" width="56" height="56" loading="lazy"><b>Jordan Peele</b>11M views</a>
@@ -147,26 +148,17 @@
       </ul>
     </details>
   </figure>
-  <p class="th-text">How does this inequality in attention translate into inequality in what language models know?</p>
-  <p class="th-text">Whose birthplace, for example, is a language model more likely to know, <a href="https://en.wikipedia.org/wiki/Jordan_Peele" target="_blank" rel="noopener noreferrer">Jordan Peele</a>’s or <a href="https://en.wikipedia.org/wiki/Le%C3%B3n_Artola" target="_blank" rel="noopener noreferrer">León Artola</a>’s?</p>
-  <p class="th-text"><a href="https://aclanthology.org/2023.acl-long.546/" target="_blank" rel="noopener noreferrer">Mallen et al. (2023)</a> found a strong relationship between the popularity of an entity and a model’s ability to answer factual questions about it. Wikipedia pageviews thus offer a useful, albeit imperfect, proxy for how frequently a model may have encountered an entity during training.</p>
+  <p class="th-text">How does this inequality in attention translate into inequality in what language models know? Whose birthplace, for example, is a language model more likely to know, <a href="https://en.wikipedia.org/wiki/Jordan_Peele" target="_blank" rel="noopener noreferrer">Jordan Peele</a>’s or <a href="https://en.wikipedia.org/wiki/Le%C3%B3n_Artola" target="_blank" rel="noopener noreferrer">León Artola</a>’s? <a href="https://aclanthology.org/2023.acl-long.546/" target="_blank" rel="noopener noreferrer">Mallen et al. (2023)</a> found a strong relationship between the popularity of an entity and a model’s ability to answer factual questions about it. Wikipedia pageviews thus offer a useful, albeit imperfect, proxy for how frequently a model may have encountered an entity during training.</p>
 </section>
 <section class="chapter" id="reasoning-models" aria-labelledby="reasoning-heading">
   <h2 class="title is-2" id="reasoning-heading">The long tail of knowledge in the era of reasoning models</h2>
-  <p class="th-text">Much of this <a href="https://aclanthology.org/2023.acl-long.546/" target="_blank" rel="noopener noreferrer">earlier work</a> studied language models before the emergence of modern reasoning models. GPT-3, for example, had no dedicated mechanism for varying its reasoning effort at inference time.</p>
-  <p class="th-text">Modern language models can solve hard problems by generating <em>very long</em> chains of reasoning. A model can spend <a href="https://arxiv.org/abs/2604.26649" target="_blank" rel="noopener noreferrer">thousands of tokens</a> testing an idea, finding a flaw and trying a different approach. Systems that explore many approaches in parallel can use <a href="https://arxiv.org/abs/2601.05593" target="_blank" rel="noopener noreferrer">millions of tokens</a> on a single problem.</p>
-  <p class="th-text">This ability to connect seemingly disparate pieces of knowledge has enabled remarkable scientific advances. In its recent work on the <a href="https://openai.com/index/navier-stokes-solution/" target="_blank" rel="noopener noreferrer">Navier–Stokes problem</a>, OpenAI describes how its agents built on a result for an idealized fluid to tackle the more challenging case of a fluid with viscosity.</p>
-  <p class="th-text">This raises an intriguing possibility. A model might fail to recall an obscure fact directly, yet possess enough related knowledge to reconstruct it. Perhaps a biographical detail, a historical event, or a connection to another person provides the missing clue.</p>
-  <p class="th-text"><strong>Can a model reason its way to a fact it can’t immediately recall?</strong></p>
-  <p class="th-text">To find out, we need a way to vary the familiarity of the underlying knowledge while keeping the reasoning task fixed. As it turns out, sometimes all we need to change is the name of a film.</p>
+  <p class="th-text">Much of this <a href="https://aclanthology.org/2023.acl-long.546/" target="_blank" rel="noopener noreferrer">earlier work</a> studied language models before the emergence of modern reasoning models. GPT-3, for example, had no dedicated mechanism for varying its reasoning effort at inference time. Modern language models can solve hard problems by generating <em>very long</em> chains of reasoning. A model can spend <a href="https://arxiv.org/abs/2604.26649" target="_blank" rel="noopener noreferrer">thousands of tokens</a> testing an idea, finding a flaw and trying a different approach. Systems that explore many approaches in parallel can use <a href="https://arxiv.org/abs/2601.05593" target="_blank" rel="noopener noreferrer">millions of tokens</a> on a single problem.</p>
+  <p class="th-text">This ability to connect seemingly disparate pieces of knowledge has enabled remarkable scientific advances. In its recent work on the <a href="https://openai.com/index/navier-stokes-solution/" target="_blank" rel="noopener noreferrer">Navier–Stokes problem</a>, OpenAI describes how its agents built on a result for an idealized fluid to tackle the more challenging case of a fluid with viscosity. This raises an intriguing possibility. A model might fail to recall an obscure fact directly, yet possess enough related knowledge to reconstruct it. Perhaps a biographical detail, a historical event, or a connection to another person provides the missing clue. <strong>Can a model reason its way to a fact it can’t immediately recall?</strong> To find out, we need a way to vary the familiarity of the underlying knowledge while keeping the reasoning task fixed. As it turns out, sometimes all we need to change is the name of a film.</p>
 </section>
 <section class="chapter" id="examples" aria-labelledby="examples-heading">
   <h2 class="title is-2" id="examples-heading">Multi-hop reasoning problems with known popularity</h2>
   <div class="reading">
-    <p class="th-text">Consider two facts from Wikidata. Jordan Peele directed <em>Nope</em>, and Jordan Peele was born in New York City.</p>
-    <p class="th-text">We can combine these facts into a single question by leaving out the intermediate entity, Jordan Peele. Answering the resulting question requires connecting two facts, or <strong>two hops</strong>.</p>
-    <p class="th-text">Now replace <em>Nope</em> with <em>Corner in Madrid</em>. The reasoning task remains identical, but the underlying entities differ dramatically in popularity.</p>
-    <p class="th-text">So far, we have discussed the popularity of individual entities. But a multi-hop question involves several entities, each with its own popularity. How should we combine these into a single measure of the question’s popularity?</p>
+    <p class="th-text">Consider two facts from Wikidata. Jordan Peele directed <em>Nope</em>, and Jordan Peele was born in New York City. We can combine these facts into a single question by leaving out the intermediate entity, Jordan Peele. Answering the resulting question requires connecting two facts, or <strong>two hops</strong>. Now replace <em>Nope</em> with <em>Corner in Madrid</em>. The reasoning task remains identical, but the underlying entities differ dramatically in popularity. So far, we have discussed the popularity of individual entities. But a multi-hop question involves several entities, each with its own popularity. How should we combine these into a single measure of the question’s popularity?</p>
     <figure class="movie-pair box" aria-label="Two film questions with the same two hops">
       <div class="movie-questions">
       <div class="movie-example" data-question="1ca6447d041907db">
@@ -259,8 +251,7 @@
           <mo>≈</mo><mn>2.1</mn><mtext>k</mtext>
         </math>
       </div>
-      <p><strong>Why the geometric mean?</strong> A multi-hop question can be difficult even when most of its entities are familiar. A single obscure entity may be enough to break the chain.</p>
-      <p>An arithmetic mean can mask this difficulty when one exceptionally popular entity dominates the score. The geometric mean gives every entity equal influence in proportional terms, making the score more sensitive to the presence of rare entities.</p>
+      <p><strong>Why the geometric mean?</strong> A multi-hop question can be difficult even when most of its entities are familiar. A single obscure entity may be enough to break the chain. An arithmetic mean can mask this difficulty when one exceptionally popular entity dominates the score. The geometric mean gives every entity equal influence in proportional terms, making the score more sensitive to the presence of rare entities.</p>
       <p>The examples show rounded pageview counts. We use the original counts to calculate scores and ranks.</p>
     </details>
     <figcaption class="th-mini">
@@ -280,13 +271,8 @@
 </section>
 <section class="chapter" id="dataset" aria-labelledby="dataset-heading">
   <h2 class="title is-2" id="dataset-heading"><span class="tailhop-wordmark">Tail<span>Hop</span></span>: A dataset of multi-hop questions</h2>
-  <p class="th-text">How do we scale this process from <a href="#examples">two questions about films</a> to millions of questions across diverse topics?</p>
-  <p class="th-text">We developed a semi-automatic pipeline that identifies chains of facts in Wikidata, retaining only those with a unique answer at each step. A language model helped verbalize individual relations, which we composed into question templates and manually reviewed.</p>
-  <p class="th-text">Applying these templates to approximately <strong>2.7k distinct relation sequences</strong> yielded <span class="tailhop-wordmark">Tail<span>Hop</span></span>, a dataset of <strong><span id="d-total">6.8M</span> questions</strong> spanning <strong>2 to 12 hops</strong> and covering <strong>1.16M distinct entities</strong>.</p>
-  <p class="th-text" id="depth-stats">The resulting dataset is highly imbalanced. Nearly half of all questions require just two or three hops, while fewer than 1% require twelve. A simple random sample would leave some combinations of popularity and reasoning depth poorly represented.</p>
-  <p class="th-text">To address this, we group questions along two dimensions, <strong>reasoning depth</strong> (the number of hops) and <strong>popularity</strong> (measured in orders of magnitude).</p>
-  <p class="th-text">Our two film questions, for example, belong to different groups. Both require two hops, but their popularity scores place them in the 10M–100M and 1k–10k ranges, respectively.</p>
-  <p class="th-text">We sampled 250 questions from each of the 62 sufficiently populated groups, balancing the diversity of relation chains within each group. This gave us <strong>15.5k evaluation questions</strong>, allowing us to study popularity while controlling for depth, and vice versa.</p>
+  <p class="th-text">How do we scale this process from <a href="#examples">two questions about films</a> to millions of questions across diverse topics? We developed a semi-automatic pipeline that identifies chains of facts in Wikidata, retaining only those with a unique answer at each step. A language model helped verbalize individual relations, which we composed into question templates and manually reviewed. Applying these templates to approximately <strong>2.7k distinct relation sequences</strong> yielded <span class="tailhop-wordmark">Tail<span>Hop</span></span>, a dataset of <strong><span id="d-total">6.8M</span> questions</strong> spanning <strong>2 to 12 hops</strong> and covering <strong>1.16M distinct entities</strong>.</p>
+  <p class="th-text" id="depth-stats">The resulting dataset is highly imbalanced. Nearly half of all questions require just two or three hops, while fewer than 1% require twelve. A simple random sample would leave some combinations of popularity and reasoning depth poorly represented. To address this, we group questions along two dimensions, <strong>reasoning depth</strong> (the number of hops) and <strong>popularity</strong> (measured in orders of magnitude). Our two film questions, for example, belong to different groups. Both require two hops, but their popularity scores place them in the 10M–100M and 1k–10k ranges, respectively. We sampled 250 questions from each of the 62 sufficiently populated groups, balancing the diversity of relation chains within each group. This gave us <strong>15.5k evaluation questions</strong>, allowing us to study popularity while controlling for depth, and vice versa.</p>
   <section class="box" id="explore" aria-labelledby="long-tail">
     <div class="rank-title">
       <h3 id="long-tail">What does the long tail look like?</h3>
@@ -326,15 +312,12 @@
 
 <section class="chapter" id="findings" aria-labelledby="findings-heading">
   <h2 class="title is-2" id="findings-heading">Findings</h2>
-  <p class="th-text">We evaluated three open-weight models (Qwen3.8-27B, gpt-oss-20b, and Muse-Glimmer-30B) and one frontier model (GPT-6-Astra). For each model, we varied its reasoning effort while keeping the question and prompting format fixed.</p>
-  <p class="th-text">We begin with the <strong>closed-book setting</strong>, where models answer without access to external information.</p>
-  <section class="box" id="map" aria-labelledby="map-heading">
+  <p class="th-text">We evaluated three open-weight models (Qwen3.8-27B, gpt-oss-20b, and Muse-Glimmer-30B) and one frontier model (GPT-6-Astra). For each model, we varied its reasoning effort while keeping the question and prompting format fixed. We begin with the <strong>closed-book setting</strong>, where models answer without access to external information.</p>
+  <section class="finding" id="map" aria-labelledby="map-heading">
     <h3 id="map-heading">Extra reasoning helps most on popular questions</h3>
-    <p class="th-text"><strong>Popularity is a strong predictor of accuracy across all four models.</strong> Even GPT-6-Astra, the strongest model we evaluated, exhibits a substantial knowledge gap. At high reasoning effort, its accuracy falls from <strong>84%</strong> on the most popular questions to <strong>31%</strong> on the rarest.</p>
-    <p class="th-text">Does additional reasoning narrow this gap?</p>
-    <p class="th-text">For Qwen3.8-27B, increasing reasoning effort from off to its highest setting improves accuracy on the most popular questions from <strong>44% to 62%</strong>. On the rarest questions, accuracy remains <strong>below 1%</strong> throughout.</p>
-    <p class="th-text">In other words, <strong>additional reasoning widens the accuracy gap by nearly 18 percentage points.</strong></p>
+    <p class="th-text"><strong>Popularity is a strong predictor of accuracy across all four models.</strong> Even GPT-6-Astra, the strongest model we evaluated, exhibits a substantial knowledge gap. At high reasoning effort, its accuracy falls from <strong>84%</strong> on the most popular questions to <strong>31%</strong> on the rarest. Does additional reasoning narrow this gap? For Qwen3.8-27B, increasing reasoning effort from off to its highest setting improves accuracy on the most popular questions from <strong>44% to 62%</strong>. On the rarest questions, accuracy remains <strong>below 1%</strong> throughout. In other words, <strong>additional reasoning widens the accuracy gap by nearly 18 percentage points.</strong></p>
     <p class="th-text">Recall our <a href="#examples">two film questions</a>. Muse-Glimmer-30B answered the question about <em>Nope</em> correctly at every effort level with reasoning enabled, yet failed on <em>Corner in Madrid</em> at every setting. Qwen3.8-27B missed both questions throughout.</p>
+    <div class="finding-figure box">
     <div class="th-seg result-views" role="group" aria-label="Results view" hidden>
       <button type="button" aria-controls="accuracy-popularity" aria-pressed="true">Accuracy by popularity</button>
       <button type="button" aria-controls="accuracy-3d" aria-pressed="false">3D comparison</button>
@@ -395,14 +378,12 @@
       </div>
       <div class="pop-notes">The numbers below each plot show the change in accuracy with more reasoning, in percentage points. GPT-6-Astra’s low and high runs cover slightly different samples of about 2k questions each, all at even hop counts. For gpt-oss-20b and Muse-Glimmer-30B, we supplied an empty reasoning trace because neither model has a thinking-off setting.</div>
     </div>
+    </div>
   </section>
-  <section class="box" id="effort" aria-labelledby="effort-heading">
+  <section class="finding" id="effort" aria-labelledby="effort-heading">
     <h3 id="effort-heading">What happens after Qwen says “I don’t know”?</h3>
-    <p class="th-text">Although Qwen’s accuracy barely changes on the rarest questions, its <strong>behavior changes dramatically</strong>.</p>
-    <p class="th-text">At medium reasoning effort, Qwen declines to answer approximately <strong>68%</strong> of these questions. At its highest effort, that number drops to just <strong>2%</strong>.</p>
-    <p class="th-text">What happens to the questions it previously declined to answer?</p>
-    <p class="th-text" id="flow-description" aria-live="polite">Loading paired responses…</p>
-    <div id="effort-flow" hidden>
+    <p class="th-text">Although Qwen’s accuracy barely changes on the rarest questions, its <strong>behavior changes dramatically</strong>. At medium reasoning effort, Qwen declines to answer approximately <strong>68%</strong> of these questions. At its highest effort, that number drops to just <strong>2%</strong>. What happens to the questions it previously declined to answer? <span id="flow-description" aria-live="polite">Loading paired responses…</span></p>
+    <div id="effort-flow" class="finding-figure box" hidden>
       <figure aria-labelledby="effort-heading">
         <figcaption>Qwen3.8-27B without web search · Outcomes at highest effort</figcaption>
         <div id="flow-legend"></div>
@@ -433,23 +414,19 @@
 </section>
 
 <section class="chapter" id="failures" aria-labelledby="failures-heading">
-  <h2 class="title is-2" id="failures-heading">Where does reasoning break down? Qualitative analysis</h2>
+  <h2 class="title is-2" id="failures-heading">Where does reasoning break down?</h2>
   <div class="content th-text">
     <p>There are at least two ways a model can fail at a multi-hop question.</p>
     <ul>
       <li><strong>Failure of recall.</strong> The model cannot retrieve one or more of the necessary facts.</li>
       <li><strong>Failure of composition.</strong> The model can retrieve the individual facts but fails to combine them correctly.</li>
     </ul>
-    <p>How can we distinguish between the two?</p>
-    <p>Consider once again the question about <a href="#examples"><em>Corner in Madrid</em></a>. We can decompose it into two simpler questions.</p>
+    <p>How can we distinguish between the two? Consider once again the question about <a href="#examples"><em>Corner in Madrid</em></a>. We can decompose it into two simpler questions.</p>
     <ol class="question-template">
       <li>Who directed <em>Corner in Madrid</em>?</li>
       <li>Where was León Artola born?</li>
     </ol>
-    <p>If a model answers both correctly but fails on the original question, we have evidence of a composition failure. If it cannot answer one of the individual questions, factual recall may already be a bottleneck.</p>
-    <p>We conducted a separate experiment with Qwen3.8-27B on <strong>1,500 ten-hop chains</strong>, evaluating both individual facts and increasingly long combinations of those facts.</p>
-    <p>Below a popularity score of 10k, the model failed to answer all the constituent facts correctly for even a single multi-hop question in this experiment.</p>
-    <p>For more popular questions, composition itself became a measurable challenge. In the 1M–10M popularity range, Qwen failed on <strong>27% of two-hop questions</strong> for which it had correctly answered both individual hops.</p>
+    <p>If a model answers both correctly but fails on the original question, we have evidence of a composition failure. If it cannot answer one of the individual questions, factual recall may already be a bottleneck. We conducted a separate experiment with Qwen3.8-27B on <strong>1,500 ten-hop chains</strong>, evaluating both individual facts and increasingly long combinations of those facts. Below a popularity score of 10k, the model failed to answer all the constituent facts correctly for even a single multi-hop question in this experiment. For more popular questions, composition itself became a measurable challenge. In the 1M–10M popularity range, Qwen failed on <strong>27% of two-hop questions</strong> for which it had correctly answered both individual hops.</p>
   </div>
   <div class="failure-studies" id="f-cards"><p class="th-progress">Loading examples…</p></div>
   <details class="photo-credits">
@@ -465,8 +442,7 @@
 
 <section class="chapter search-study box" id="search-study" aria-labelledby="search-title" hidden>
   <h2 class="title is-2" id="search-title">Can search fill in missing facts?</h2>
-  <p>If missing knowledge is a major bottleneck, what happens when we allow models to look up the facts they need?</p>
-  <p>We equipped Qwen3.8-27B with a web search tool and evaluated it on the same 2.2k questions with and without search. At the highest reasoning effort, access to search increased accuracy from <strong>24.8% to 44.8%</strong>.</p>
+  <p>If missing knowledge is a major bottleneck, what happens when we allow models to look up the facts they need? We equipped Qwen3.8-27B with a web search tool and evaluated it on the same 2.2k questions with and without search. At the highest reasoning effort, access to search increased accuracy from <strong>24.8% to 44.8%</strong>.</p>
   <div class="th-seg result-views" id="search-views" role="group" aria-label="Qwen search comparison">
     <button type="button" aria-controls="search-rarest" aria-pressed="true">Rarest questions</button>
     <button type="button" aria-controls="search-popularity" aria-pressed="false">By popularity</button>
@@ -523,9 +499,7 @@
 
 <section class="chapter" id="conclusion" aria-labelledby="conclusion-heading">
   <h2 class="title is-2" id="conclusion-heading">What does this tell us about reasoning?</h2>
-  <p class="th-text">Reasoning models have demonstrated a remarkable ability to solve increasingly complex problems. Yet their ability to reason remains deeply intertwined with the knowledge they bring to those problems.</p>
-  <p class="th-text">Across our experiments, additional reasoning disproportionately benefits questions about familiar topics. In the long tail, the bottleneck often appears much earlier, at the level of retrieving individual facts.</p>
-  <p class="th-text">Our findings suggest that closing the long-tail knowledge gap will require advances in how models <strong>acquire, retrieve, and integrate knowledge</strong>, alongside advances in reasoning itself.</p>
+  <p class="th-text">Reasoning models have demonstrated a remarkable ability to solve increasingly complex problems. Yet their ability to reason remains deeply intertwined with the knowledge they bring to those problems. Across our experiments, additional reasoning disproportionately benefits questions about familiar topics. In the long tail, the bottleneck often appears much earlier, at the level of retrieving individual facts. Our findings suggest that closing the long-tail knowledge gap will require advances in how models <strong>acquire, retrieve, and integrate knowledge</strong>, alongside advances in reasoning itself.</p>
 </section>
 
 <section class="chapter" id="data" aria-labelledby="data-heading">
@@ -546,10 +520,7 @@ repo = <span class="py-string">"jhu-clsp/tailhop"</span>
 </section>
 
 <section class="th-section" id="cite" aria-labelledby="cite-heading">
-  <h2 class="title is-2" id="cite-heading">Cite</h2>
-  <p class="th-text"><a href="https://www.matthewbrownrigg.com/" target="_blank" rel="noopener noreferrer">Matthew Brownrigg</a>,
-    <a href="https://ardauzunoglu.github.io/" target="_blank" rel="noopener noreferrer">Arda Uzunoğlu</a> and
-    <a href="https://danielkhashabi.com/" target="_blank" rel="noopener noreferrer">Daniel Khashabi</a> · Johns Hopkins University</p>
+  <h2 class="title is-2" id="cite-heading">Citation</h2>
   <div class="th-code bibtex-example">
     <div class="code-toolbar">
       <span>BibTeX</span>
@@ -563,4 +534,5 @@ repo = <span class="py-string">"jhu-clsp/tailhop"</span>
 }</code></pre>
   </div>
 </section> </div>  <script src="frameworks/accuracy-3d.js?v=ec85a4b47e"></script>
+<script src="frameworks/entity-bars.js"></script>
 <script data-compact-counts src="frameworks/tailhop.js?v=57eadef1c8"></script>  </main>    </body> </html>

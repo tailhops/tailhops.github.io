@@ -50,9 +50,8 @@ html{scroll-padding-top:calc(var(--nav-height) + var(--sp-6))}
   }
   .section-nav a:first-child{grid-column:span 7}
   .section-nav a[href="#explore"]{grid-column:span 5}
-  .section-nav a[href="#findings"]{grid-column:span 3}
-  .section-nav a[href="#failures"]{grid-column:span 7}
-  .section-nav a[href="#cite"]{grid-column:span 2}
+  .section-nav a[href="#findings"]{grid-column:span 4}
+  .section-nav a[href="#failures"]{grid-column:span 8}
   .case{padding-top:calc(var(--nav-height) + var(--sp-8))}
 }
 .university {
