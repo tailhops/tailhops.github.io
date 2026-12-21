@@ -719,7 +719,7 @@ button>.row-caret {grid-area:caret;margin-inline:.25rem}
 .failure-study details .failure-efforts {display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .failure-study details .failure-efforts li {margin:0}
 .more-failures summary {font-size:1.08rem}
-.more-failures .th-gallery {margin-top:1rem}
+.more-failures .more-failure-studies {margin-top:1rem}
 @media(max-width:46rem){
   .failure-study header img {width:3.25rem;height:3.25rem}
   .failure-study .failure-path,.failure-study .failure-efforts,.failure-study details .failure-efforts {display:grid;grid-template-columns:1fr;gap:0;padding:.5rem .75rem}

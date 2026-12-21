@@ -670,16 +670,19 @@ function failureStudies(examples) {
     return `<ol class="failure-path">${steps.map(([label,value,status]) =>
       `<li><span>${label}</span><b>${status ? resultIcon(status) : ""}${esc(value)}</b></li>`).join("")}</ol>`;
   }
-  function efforts(f) {
-    return `<ul class="failure-efforts">${model(f.model).efforts.map(e => {
+  // A long answer is a refusal written out in full; in the summary row it reads as "Declined".
+  const isDeclined = text => text != null && text.length > 40;
+  function efforts(f, short = false) {
+    return `<ul class="failure-efforts">${model(f.model).efforts.filter(e => f.others[e]).map(e => {
       const answer = f.others[e];
-      return `<li><span>${e === "xhigh" ? "Highest" : effortLabels[e]}</span><b>${resultIcon(outcome(answer))}${esc(answer[0])}</b></li>`;
+      const text = answer[0] == null ? "No answer" : short && isDeclined(answer[0]) ? "Declined" : answer[0];
+      return `<li><span>${e === "xhigh" ? "Highest" : effortLabels[e]}</span><b>${resultIcon(outcome(answer))}${esc(text)}</b></li>`;
     }).join("")}</ul>`;
   }
-  function feature(f, portrait, alt, title, question, visual, explanation, link, evidence) {
-    const run = f === reasoning ? "All efforts" : (f.effort === "xhigh" ? "Highest" : effortLabels[f.effort]) + " effort";
+  function feature(f, portrait, alt, title, question, visual, explanation, link, evidence, runLabel) {
+    const run = runLabel ?? (f === reasoning ? "All efforts" : (f.effort === "xhigh" ? "Highest" : effortLabels[f.effort]) + " effort");
     return `<article class="failure-study box">
-      <header><img loading="lazy" src="example-images/${portrait}.jpg" width="68" height="68" alt="${alt}">
+      <header>${portrait ? `<img loading="lazy" src="example-images/${portrait}.jpg" width="68" height="68" alt="${alt}">` : ""}
         <div><h3>${title}</h3><span>${esc(model(f.model).label)} · ${run}</span></div>
       </header>
       <p class="study-question">${esc(question)}</p>
@@ -717,9 +720,42 @@ function failureStudies(examples) {
     "See the original question and searches", `<p>${esc(search.question)}</p><ol>${search.searches.map(s =>
       `<li><code>${esc(s.query)}</code>${s.hits.length ? `<blockquote>${marked(s.hits[0].snippet,search.gold[0])}</blockquote>` : ""}</li>`).join("")}</ol>`);
 
+  // The remaining examples, laid out like the four above: a row of steps or
+  // effort levels, the caption as the explanation, and the evidence folded away.
+  function extra(f) {
+    const caption = esc(fmtCaption(f.caption));
+    const gold = f.gold[0];
+    const explanation = caption.toLowerCase().includes(esc(gold).toLowerCase()) ? caption :
+      `${caption} The correct answer is <strong>${esc(gold)}</strong>.`;
+    if (f.kind === "ladder") {
+      const label = (q, i) => {
+        const r = q.match(/^Who is the (.+) of (.+)\?$/);
+        return r ? r[1][0].toUpperCase() + r[1].slice(1) + " of " + r[2] : `Hop ${i + 1}`;
+      };
+      const n = f.hops.length;
+      return feature(f, null, "", esc(f.title), f.question,
+        path([...f.hops.map(([q,,answer,right],i) => [esc(label(q,i)),answer,right ? "right" : "wrong"]),
+          ["Full question",f.answer ?? "No answer","wrong"]]),
+        explanation,
+        `See the ${n === 2 ? "two" : n === 3 ? "three" : n} individual questions`,
+        `<ol>${f.hops.map(([q,,answer]) => `<li>${esc(q)} <strong>${esc(answer)}</strong></li>`).join("")}</ol>`);
+    }
+    const declined = Object.values(f.others).some(([a]) => isDeclined(a));
+    const parts = ["the chain"];
+    if (declined) parts.push("full answers");
+    if (f.quotes?.length) parts.push(f.quotes.length > 1 ? "reasoning excerpts" : "reasoning excerpt");
+    if (f.tail) parts.push("end of the reasoning trace");
+    const link = "See " + (parts.length > 1 ? parts.slice(0,-1).join(", ") + " and " + parts.at(-1) : parts[0]);
+    let evidence = `<p>${f.nodes.map(n => esc(n[0])).join(" → ")}</p>`;
+    if (declined) evidence += efforts(f);
+    evidence += (f.quotes || []).map(q => `<blockquote>${marked(q, f.answer ?? "")}</blockquote>`).join("");
+    if (f.tail) evidence += `<p>Last characters of a ${fmtCount(f.trace_chars)}-character reasoning trace:</p><blockquote>${esc(f.tail)}</blockquote>`;
+    return feature(f, null, "", esc(f.title), f.question, efforts(f, true), explanation, link, evidence, "All efforts");
+  }
+
   return recall + family + guess + retrieval +
     `<details class="more-failures"><summary>More examples (${more.length})</summary>
-      <div class="th-gallery">${more.map(cardHTML).join("")}</div>
+      <div class="more-failure-studies">${more.map(extra).join("")}</div>
     </details>`;
 }
 
